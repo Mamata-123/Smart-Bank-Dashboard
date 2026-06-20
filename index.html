@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nabil Bank Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+     <!-- Logo on left top -->
+    <div class="logo">
+      <img src="image.png" alt="Nabil Bank Logo">
+      <h1>Nabil Bank</h1>
+    </div>
+    <button id="toggleTheme">🌙</button>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <ul>
+      <li>🏠 Home</li>
+      <li>💳 Accounts</li>
+      <li>📊 Transactions</li>
+      <li>⚙️ Settings</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard">
+    <section class="cards">
+      <div class="card">
+        <h2>Total Balance</h2>
+        <p>Rs. 1,25,000</p>
+      </div>
+      <div class="card">
+        <h2>Recent Transactions</h2>
+        <p>+ Rs. 5,000</p>
+      </div>
+      <div class="card">
+        <h2>Expenses</h2>
+        <p>- Rs. 12,000</p>
+      </div>
+    </section>
+
+    <section class="chart">
+      <h2>Income vs Expenses</h2>
+      <canvas id="reportChart"></canvas>
+    </section>
+  </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

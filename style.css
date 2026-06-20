@@ -1,0 +1,178 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  min-height: 100vh;
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #29ab29;
+  color: white;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Logo section */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer; /* hover pointer */
+}
+
+/* Circle frame for logo */
+.logo-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;       /* makes it circular */
+  overflow: hidden;         /* keeps image inside circle */
+  border: 2px solid #fff;   /* white border around circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #004d00;      /* green background inside circle */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* ensures image fills circle */
+}
+
+/* Hover effect */
+.logo:hover .logo-circle {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px #ff0000; /* red glow */
+}
+.logo:hover h1 {
+  color: #ffcc00; /* golden text */
+}
+
+.logo img {
+  height: 40px; /* adjust logo size */
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.logo h1 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.logo:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 5px #ff0000); /* red glow */
+}
+
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #19d319;
+  color: white;
+  padding-top: 60px;
+   position: fixed;
+  top: 60px; /* below navbar */
+  bottom: 0;
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li {
+  padding: 12px 20px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* pill highlight bar */
+.sidebar li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 70%;
+  width: 5px;
+  background: transparent;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+/* hover effect */
+.sidebar li:hover::before {
+  background: #ffcc00; /* golden pill bar */
+}
+
+.sidebar li:hover { 
+    color: #ffcc00; 
+}
+
+/* active (clicked) pill */
+.sidebar li.active::before {
+  background: #ff0000;
+} /* red pill bar when active */
+
+/* Active (clicked) effect */
+.sidebar li.active {
+  color: #fff;           /* white text */
+  font-weight: bold;
+}
+
+/* Dashboard */
+.dashboard {
+  flex: 1;
+  margin-left: 200px;
+  padding: 80px 20px 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+}
+.card {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chart {
+  margin-top: 30px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 600px;   /* chart box width */
+  height: auto;
+}
+/* canvas size control */
+#reportChart {
+  width: 100% !important;   /* responsive width */
+  max-width: 550px;         /* limit width */
+  height: 300px !important; /* fixed height */
+}
+
+body.dark {
+  background: #222;
+  color: #eee;
+}
+body.dark .card, body.dark .chart {
+  background: #333;
+  color: #eee;
+}
+body.dark .sidebar {
+  background: #111;
+}
+body.dark .navbar {
+  background: #000;
+}
